@@ -1,0 +1,18 @@
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { HeaderComponent } from '../side-nav/header/header.component';
+import { SidebarComponent } from '../side-nav/sidebar/sidebar.component';
+
+@Component({
+  selector: 'app-layout',
+  imports: [
+         SidebarComponent,
+    HeaderComponent,
+    RouterOutlet,
+  ],
+  templateUrl: './layout.component.html',
+  styleUrl: './layout.component.css'
+})
+export class LayoutComponent {
+
+}

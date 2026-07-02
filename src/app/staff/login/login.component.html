@@ -1,0 +1,43 @@
+<div class="page-bg">
+  <div class="card">
+
+    <div class="card-logo">
+      <h3>NurealHub</h3>
+    </div>
+
+    <h2 class="card-title">Staff Login</h2>
+    <p class="card-sub">Enter your credentials</p>
+
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+
+      <div class="field" [class.has-error]="submitted && (!data.email || !emailValid)">
+        <label>Email</label>
+           <input type="email" [(ngModel)]="data.email" name="email"
+          placeholder="you@example.com"/>
+      </div>
+
+
+
+      <div class="field" [class.has-error]="submitted && !data.password">
+        <label>Password</label>
+        <div class="input-wrap">
+          <input [type]="showPassword ? 'text' : 'password'"
+            [(ngModel)]="data.password" name="password"
+            placeholder="Enter password"/>
+          <button type="button" class="eye-btn" (click)="showPassword = !showPassword">👁</button>
+        </div>
+      </div>
+
+      <button class="btn-register">Login</button>
+
+    </form>
+
+   <p class="login-text">
+        Already have an account?
+        <a (click)="goToRegister()">Create Account</a>
+      </p>
+
+       <span class="back-link" (click)="goBack()">← Back to Home</span>
+
+  </div>
+</div>

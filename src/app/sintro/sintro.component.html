@@ -1,0 +1,23 @@
+<div class="glass"><div class="page">
+  <div class="college-name"  data-text="Imayam College of Engineering">
+    <span class="clgg-name">Imayam College of Engineering</span></div>
+
+  <div class="dept-name">
+    Computer Science Engineering & Cyber Security
+  </div>
+  <div class="divider"></div>
+  <div class="btn-container">
+    <button  class="btn btn-student"  (mousemove)="move($event)" (mouseleave)="leave($event)"
+     (click)="goToRegister()">
+        <span>S</span>
+      Student
+    </button>
+
+    <button class="btn btn-staff"  (mousemove)="move($event)" (mouseleave)="leave($event)"
+    (click)="goToStaffRegister ()" >
+      <span>T</span>
+      Staff
+    </button>
+  </div>
+</div>
+</div>

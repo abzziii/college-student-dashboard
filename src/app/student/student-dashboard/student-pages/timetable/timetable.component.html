@@ -1,0 +1,235 @@
+
+<div class="aw">
+  <div class="aw-inner">
+
+  <!-- ── TOP BAR ── -->
+  <div class="top-bar">
+    <div class="top-left">
+      <h2>Timetable Planner</h2>
+      <p id="semSubtitle">{{ currentSemMeta.sub }}</p>
+    </div>
+    <div class="sem-pills-wrap">
+      <button
+        *ngFor="let sem of semesterMeta; let i = index"
+        class="spill"
+        [class.on]="currentSemIndex === i"
+        (click)="selectSemester(i)">
+        Sem {{ sem.num }}
+      </button>
+    </div>
+  </div>
+
+  <!-- ── SUMMARY CARDS ── -->
+  <div class="summary-row">
+    <div class="sc">
+      <div class="sc-icon ic-purple">&#128197;</div>
+      <div class="sc-lbl">Total Classes</div>
+      <div class="sc-val val-purple">{{ schedule.length }}</div>
+      <div class="sc-sub">per week</div>
+    </div>
+    <div class="sc">
+      <div class="sc-icon ic-green">&#9881;</div>
+      <div class="sc-lbl">Lab Hours</div>
+      <div class="sc-val val-green">{{ labCount }}</div>
+      <div class="sc-sub">hrs / week</div>
+    </div>
+    <div class="sc">
+      <div class="sc-icon ic-orange">&#128218;</div>
+      <div class="sc-lbl">Subjects</div>
+      <div class="sc-val val-orange">{{ subjectList.length }}</div>
+      <div class="sc-sub">this semester</div>
+    </div>
+    <div class="sc">
+      <div class="sc-icon ic-blue">&#9201;</div>
+      <div class="sc-lbl">Free Slots</div>
+      <div class="sc-val val-blue">{{ freeSlots }}</div>
+      <div class="sc-sub">available today</div>
+    </div>
+  </div>
+
+  <!-- ── FILTER PILLS ── -->
+  <div class="filter-row">
+    <button
+      *ngFor="let v of viewOptions"
+      class="vbtn"
+      [class.on]="currentView === v.value"
+      (click)="setView(v.value)">
+      {{ v.label }}
+    </button>
+  </div>
+
+  <!-- ── MAIN GRID ── -->
+  <div class="main-grid">
+
+    <!-- LEFT COL -->
+    <div class="left-col">
+
+      <!-- Filter Controls -->
+     <div class="ctrl-row">
+
+  <!-- DAY DROPDOWN -->
+  <div class="dd-wrap">
+    <div class="dd-label">Day</div>
+    <div class="custom-dd" [class.open]="dayOpen">
+      <div class="cdd-selected" (click)="dayOpen = !dayOpen; subjectOpen=false; typeOpen=false">
+        {{ selectedDay === 'All' ? 'All Days' : selectedDay }}
+        <span class="cdd-arrow" [class.up]="dayOpen">&#8964;</span>
+      </div>
+      <div class="cdd-panel" *ngIf="dayOpen">
+        <div class="cdd-opt" [class.active]="selectedDay==='All'"
+          (click)="selectedDay='All'; applyFilter(); dayOpen=false">All Days</div>
+        <div class="cdd-opt" *ngFor="let d of dayNames"
+          [class.active]="selectedDay===d"
+          (click)="selectedDay=d; applyFilter(); dayOpen=false">{{ d }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBJECT DROPDOWN -->
+  <div class="dd-wrap">
+    <div class="dd-label">Subject</div>
+    <div class="custom-dd" [class.open]="subjectOpen">
+      <div class="cdd-selected" (click)="subjectOpen = !subjectOpen; dayOpen=false; typeOpen=false">
+        {{ selectedSubject === 'All' ? 'All Subjects' : selectedSubject }}
+        <span class="cdd-arrow" [class.up]="subjectOpen">&#8964;</span>
+      </div>
+      <div class="cdd-panel" *ngIf="subjectOpen">
+        <div class="cdd-opt" [class.active]="selectedSubject==='All'"
+          (click)="selectedSubject='All'; applyFilter(); subjectOpen=false">All Subjects</div>
+        <div class="cdd-opt" *ngFor="let s of subjectList"
+          [class.active]="selectedSubject===s"
+          (click)="selectedSubject=s; applyFilter(); subjectOpen=false">{{ s }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TYPE DROPDOWN -->
+  <div class="dd-wrap">
+    <div class="dd-label">Type</div>
+    <div class="custom-dd" [class.open]="typeOpen">
+      <div class="cdd-selected" (click)="typeOpen = !typeOpen; dayOpen=false; subjectOpen=false">
+        {{ selectedType === 'All' ? 'All Types' : selectedType }}
+        <span class="cdd-arrow" [class.up]="typeOpen">&#8964;</span>
+      </div>
+      <div class="cdd-panel" *ngIf="typeOpen">
+        <div class="cdd-opt" [class.active]="selectedType==='All'"
+          (click)="selectedType='All'; applyFilter(); typeOpen=false">All Types</div>
+        <div class="cdd-opt" [class.active]="selectedType==='Theory'"
+          (click)="selectedType='Theory'; applyFilter(); typeOpen=false">Theory</div>
+        <div class="cdd-opt" [class.active]="selectedType==='Lab'"
+          (click)="selectedType='Lab'; applyFilter(); typeOpen=false">Lab</div>
+        <div class="cdd-opt" [class.active]="selectedType==='Seminar'"
+          (click)="selectedType='Seminar'; applyFilter(); typeOpen=false">Seminar</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+      <!-- Schedule Table -->
+      <div class="tbox">
+        <div class="tbox-inner">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:14%">Day</th>
+              <th style="width:16%">Time</th>
+              <th style="width:30%">Subject</th>
+              <th style="width:18%">Room</th>
+              <th style="width:22%">Type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="filteredSchedule.length === 0">
+              <td colspan="5" style="text-align:center;padding:24px;color:var(--muted)">
+                No classes found for selected filters.
+              </td>
+            </tr>
+            <tr *ngFor="let r of filteredSchedule">
+              <td class="td-muted">{{ r.day }}</td>
+              <td class="td-muted">{{ r.time }}</td>
+              <td class="td-bright">{{ r.subject }}</td>
+              <td class="td-muted">{{ r.room }}</td>
+              <td>
+                <span class="badge" [ngClass]="'badge-' + r.type.toLowerCase()">
+                  <span class="dot" [ngClass]="'dot-' + r.type.toLowerCase()"></span>
+                  {{ r.type }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COL -->
+    <div class="right-col">
+
+      <!-- Today's Schedule -->
+      <div class="rc">
+        <div class="rc-title">Today — {{ todayDay }}</div>
+        <div
+          *ngFor="let s of todaySlots; let i = index"
+          class="today-slot"
+          [class.active-now]="i === 0">
+          <div *ngIf="i === 0" class="now-dot"></div>
+          <div *ngIf="i !== 0" style="width:8px"></div>
+          <div class="slot-time">{{ s.time }}</div>
+          <div class="slot-info">
+            <div class="slot-subj">{{ s.subject }}</div>
+            <div class="slot-room">{{ s.room }} · {{ s.type }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subject Load -->
+      <div class="rc">
+        <div class="rc-title">Subject Load</div>
+        <div *ngFor="let item of subjectLoad" class="sub-row">
+          <div class="sub-name" [title]="item.subject">{{ item.subject }}</div>
+          <div class="pbar">
+            <div class="pfill" [style.width.%]="item.pct" [style.background]="item.color"></div>
+          </div>
+          <div class="ppct">{{ item.total }}h</div>
+        </div>
+      </div>
+
+      <!-- Week Overview -->
+      <div class="rc">
+        <div class="rc-title">Week Overview</div>
+        <div class="week-grid">
+          <div *ngFor="let col of weekGrid" class="wday-col">
+            <div class="wday-hdr">{{ col.short }}</div>
+            <div
+              *ngFor="let cell of col.cells"
+              class="wslot"
+              [ngClass]="cell.cls"
+              [title]="cell.title">
+              {{ cell.abbr }}
+            </div>
+          </div>
+        </div>
+        <div class="week-legend">
+          <span class="leg leg-theory">Theory</span>
+          <span class="leg leg-lab">Lab</span>
+          <span class="leg leg-seminar">Seminar</span>
+        </div>
+      </div>
+
+      <!-- Smart Insights -->
+      <div class="rc">
+        <div class="rc-title">Smart Insights</div>
+        <div *ngFor="let ins of insights" class="insight-row">
+          <div class="ins-icon" [style.background]="ins.iconBg" [style.color]="ins.iconClr">
+            {{ ins.icon }}
+          </div>
+          <div class="ins-text" [innerHTML]="ins.html"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  </div>
+</div>
+

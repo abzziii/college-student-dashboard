@@ -1,0 +1,243 @@
+<div class="att-wrap">
+  <div class="att-inner-wrap">
+
+    <div class="att-topbar">
+      <div class="att-title-block">
+        <h2 class="att-title">Attendance</h2>
+        <p class="att-sub">Academic Attendance Records</p>
+      </div>
+
+      <div class="year-dd-wrap" (clickOutside)="yearOpen = false">
+        <div class="year-dd-label">Academic Year</div>
+        <div class="year-dd-inner" (click)="yearOpen = !yearOpen">
+          <span class="year-sel-text">{{ selectedYear }}</span>
+        </div>
+        <div class="year-options" *ngIf="yearOpen">
+          <div *ngFor="let y of years" class="year-opt"
+            [class.selected]="selectedYear === y"
+            (click)="selectYear(y); yearOpen = false">
+            {{ y }}
+          </div>
+        </div>
+      </div>
+
+      <div class="view-toggle">
+        <button *ngFor="let v of viewOptions" class="vtog"
+          [class.active]="activeView === v.key"
+          (click)="setView(v.key)">
+          {{ v.label }}
+        </button>
+      </div>
+    </div>
+
+    <div class="summary-cards">
+
+      <div class="scard scard-highlight">
+        <div class="scard-ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 80 80">
+            <circle class="ring-bg"   cx="40" cy="40" r="34" />
+            <circle class="ring-fill" cx="40" cy="40" r="34"
+              [style.strokeDashoffset]="getRingOffset(overallPct)" />
+          </svg>
+          <div class="ring-label">
+            <span class="ring-pct">{{ overallPct }}%</span>
+            <span class="ring-tag">Overall</span>
+          </div>
+        </div>
+        <div class="scard-info">
+          <div class="scard-num">{{ periodsPresent }} <span class="scard-den">/ {{ totalPeriods }}</span></div>
+          <div class="scard-lbl">Periods Present</div>
+          <div class="scard-month">Current month: <strong>{{ currentMonthPct }}%</strong></div>
+        </div>
+      </div>
+
+      <div class="day-cards-wrap">
+
+        <button class="week-nav-btn"
+          *ngIf="activeView === 'subject' || activeView === 'monthly'"
+          [disabled]="!canGoWeekBack"
+          (click)="navigateWeek(-1)">
+          &#8249;
+        </button>
+
+        <div class="day-cards-col">
+
+          <div class="week-indicator" *ngIf="activeView === 'subject' || activeView === 'monthly'">
+            <span class="wi-week">{{ weekRangeLabel }}</span>
+            <span class="wi-sep">·</span>
+            <span class="wi-day">{{ selectedDayLabel }}</span>
+          </div>
+
+          <div class="day-cards">
+            <div *ngFor="let d of dayStats; let i = index"
+              class="dcard"
+              [class.today]="d.isToday"
+              [class.selected-day]="(activeView === 'subject' || activeView === 'monthly') && selectedDayIndex === i"
+              [class.future-day]="(activeView === 'subject' || activeView === 'monthly') && isFutureDay(i)"
+              [class.clickable]="(activeView === 'subject' || activeView === 'monthly') && !isFutureDay(i)"
+              (click)="(activeView === 'subject' || activeView === 'monthly') && !isFutureDay(i) ? selectNavDay(i) : null">
+              <div class="dcard-day">{{ d.short }}</div>
+              <div class="dcard-ring-wrap">
+                <svg class="dring-svg" viewBox="0 0 56 56">
+                  <circle class="dring-bg"   cx="28" cy="28" r="22" />
+                  <circle class="dring-fill" cx="28" cy="28" r="22"
+                    [style.stroke]="d.color"
+                    [style.strokeDashoffset]="getDayRingOffset(d.pct)" />
+                </svg>
+                <span class="dring-pct">{{ d.pct }}%</span>
+              </div>
+              <div class="dcard-lbl">{{ d.present }}/{{ d.total }}</div>
+              <div class="dcard-status" [style.color]="d.color">{{ d.label }}</div>
+            </div>
+          </div>
+
+        </div>
+
+        <button class="week-nav-btn"
+          *ngIf="activeView === 'subject' || activeView === 'monthly'"
+          [disabled]="!canGoWeekForward"
+          (click)="navigateWeek(1)">
+          &#8250;
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="att-main">
+
+      <div class="att-left">
+
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Subject-wise Attendance</span>
+            <div class="sub-toggle">
+              <button *ngFor="let f of subFilters" class="stog"
+                [class.active]="subFilter === f"
+                (click)="subFilter = f">{{ f }}</button>
+            </div>
+          </div>
+
+          <div class="subj-grid">
+
+            <ng-container *ngIf="activeView === 'subject' || activeView === 'monthly'">
+              <div *ngFor="let s of filteredSubjectsForDay" class="subj-card" (click)="selectSubject(s)">
+                <div class="subj-top">
+                  <div class="subj-code">{{ s.code }}</div>
+                  <div class="subj-type-badge" [ngClass]="'badge-' + s.type.toLowerCase()">{{ s.type }}</div>
+                </div>
+                <div class="subj-name">{{ s.name }}</div>
+                <div class="subj-ring-wrap">
+                  <svg class="subj-ring" viewBox="0 0 60 60">
+                    <circle class="sr-bg"   cx="30" cy="30" r="24" />
+                    <circle class="sr-fill" cx="30" cy="30" r="24"
+                      [style.stroke]="s.color"
+                      [style.strokeDashoffset]="getSubRingOffset(s.pct)" />
+                  </svg>
+                  <span class="sr-pct" [style.color]="s.color">{{ s.pct }}%</span>
+                </div>
+                <div class="subj-stats">
+                  <span>{{ s.present }}/{{ s.total }} classes</span>
+                  <span [style.color]="s.pct >= 75 ? '#3ddc84' : '#ff6b6b'">
+                    {{ s.pct >= 75 ? '✓ Safe' : '⚠ Low' }}
+                  </span>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container *ngIf="activeView === 'overall'">
+              <div *ngFor="let s of filteredSubjects" class="subj-card" (click)="selectSubject(s)">
+                <div class="subj-top">
+                  <div class="subj-code">{{ s.code }}</div>
+                  <div class="subj-type-badge" [ngClass]="'badge-' + s.type.toLowerCase()">{{ s.type }}</div>
+                </div>
+                <div class="subj-name">{{ s.name }}</div>
+                <div class="subj-ring-wrap">
+                  <svg class="subj-ring" viewBox="0 0 60 60">
+                    <circle class="sr-bg"   cx="30" cy="30" r="24" />
+                    <circle class="sr-fill" cx="30" cy="30" r="24"
+                      [style.stroke]="s.color"
+                      [style.strokeDashoffset]="getSubRingOffset(s.pct)" />
+                  </svg>
+                  <span class="sr-pct" [style.color]="s.color">{{ s.pct }}%</span>
+                </div>
+                <div class="subj-stats">
+                  <span>{{ s.present }}/{{ s.total }} classes</span>
+                  <span [style.color]="s.pct >= 75 ? '#3ddc84' : '#ff6b6b'">
+                    {{ s.pct >= 75 ? '✓ Safe' : '⚠ Low' }}
+                  </span>
+                </div>
+              </div>
+            </ng-container>
+
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Monthly Attendance</span>
+            <div class="month-legend">
+              <span class="mleg present">Present</span>
+              <span class="mleg absent">Absent</span>
+            </div>
+          </div>
+          <div class="month-chart">
+            <div *ngFor="let m of monthlyData" class="mcol"
+              [class.mcol-selected]="selectedMonth === m.month"
+              [class.mcol-faded]="activeView === 'monthly' && selectedMonth !== null && selectedMonth !== m.month"
+              (click)="selectMonth(m.month)">
+              <div class="mbar-wrap">
+                <div class="mbar-absent"  [style.height.%]="(m.absent  / m.total) * 100" title="Absent: {{ m.absent }}"></div>
+                <div class="mbar-present" [style.height.%]="(m.present / m.total) * 100" title="Present: {{ m.present }}"></div>
+              </div>
+              <div class="mbar-lbl">{{ m.month }}</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="att-right">
+        <div class="panel detail-panel">
+          <div class="panel-header">
+            <span class="panel-title">{{ selectedSubj ? selectedSubj.name : selectedMonth ? selectedMonth + ' – All Subjects' : 'All Subjects' }}</span>
+            <button *ngIf="selectedSubj || selectedMonth" class="clear-btn" (click)="clearMonthFilter()">✕ Clear</button>
+          </div>
+
+          <div class="detail-filters">
+            <select class="dsel" [(ngModel)]="detailSubjectFilter" (change)="applyDetailFilter()">
+              <option value="All">All Subjects</option>
+              <option *ngFor="let s of subjects" [value]="s.name">{{ s.name }}</option>
+            </select>
+            <div class="pab-toggle">
+              <button class="pabt" [class.active]="detailTypeFilter === 'All'"     (click)="setDetailType('All')">Both</button>
+              <button class="pabt" [class.active]="detailTypeFilter === 'Present'" (click)="setDetailType('Present')">Present</button>
+              <button class="pabt" [class.active]="detailTypeFilter === 'Absent'"  (click)="setDetailType('Absent')">Absent</button>
+            </div>
+          </div>
+
+          <div class="date-list">
+            <div class="date-list-header">
+              <span>Date</span>
+              <span>Subject</span>
+              <span>Type</span>
+              <span>Status</span>
+            </div>
+            <div *ngFor="let r of filteredRecords" class="date-row"
+              [class.present-row]="r.status === 'Present'"
+              [class.absent-row]="r.status === 'Absent'">
+              <span class="dr-date">{{ r.date }}</span>
+              <span class="dr-subj">{{ r.subject }}</span>
+              <span class="dr-type">{{ r.type }}</span>
+              <span class="dr-status" [ngClass]="r.status === 'Present' ? 'st-present' : 'st-absent'">
+                {{ r.status === 'Present' ? '✓' : '✕' }} {{ r.status }}
+              </span>
+            </div>
+            <div *ngIf="filteredRecords.length === 0" class="no-records">No records found.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

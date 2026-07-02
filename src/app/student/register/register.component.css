@@ -1,0 +1,234 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.page-bg {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at top left, #3b1f4e 0%, #0d1e2e 45%, #0a1a20 100%);
+  padding: 24px 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 38px 34px;
+  color: #fff;
+  animation: slideUp 0.4s ease;
+}
+
+.card-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.card-title {
+  text-align: center;
+  font-size: 1.55rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.card-sub {
+  text-align: center;
+  color: rgba(255,255,255,0.45);
+  font-size: 0.82rem;
+  margin-bottom: 26px;
+}
+
+.success-banner {
+  background: rgba(29, 158, 117, 0.15);
+  border: 1px solid rgba(29, 158, 117, 0.4);
+  color: #5dcaa5;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.tick { margin-right: 6px; }
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+
+.field input {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.field input::placeholder {
+  color: rgba(255,255,255,0.28);
+}
+
+.field input:focus {
+  border-color: rgba(255,255,255,0.32);
+  background: rgba(255,255,255,0.1);
+}
+
+.field.has-error input {
+  border-color: rgba(226, 75, 74, 0.65);
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap input {
+  padding-right: 42px;
+}
+
+.eye-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+
+.eye-btn:hover { color: rgba(255,255,255,0.75); }
+
+.err-msg {
+  display: block;
+  color: #f09595;
+  font-size: 0.74rem;
+  margin-top: 5px;
+}
+
+.match-msg {
+  display: block;
+  color: #5dcaa5;
+  font-size: 0.74rem;
+  margin-top: 5px;
+}
+
+.strength-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 7px;
+}
+
+.strength-bar {
+  flex: 1;
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.strength-fill.weak   { width: 33%; background: #e24b4a; }
+.strength-fill.medium { width: 66%; background: #ef9f27; }
+.strength-fill.strong { width: 100%; background: #1d9e75; }
+
+.strength-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  min-width: 40px;
+  text-transform: capitalize;
+}
+
+.strength-label.weak   { color: #f09595; }
+.strength-label.medium { color: #fac775; }
+.strength-label.strong { color: #5dcaa5; }
+
+.btn-register {
+  width: 100%;
+  padding: 13px;
+  background: #ffffff;
+  color: #111;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.btn-register:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-register:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
+.login-text {
+  text-align: center;
+  color: rgba(255,255,255,0.4);
+  font-size: 0.83rem;
+  margin-top: 20px;
+}
+
+.login-text a {
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.back-link {
+  display: block;
+  text-align: center;
+  color: rgba(255,255,255,0.28);
+  font-size: 0.78rem;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.back-link:hover { color: rgba(255,255,255,0.6); }
+
+/* ===== Animation ===== */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .card { padding: 28px 18px; }
+}

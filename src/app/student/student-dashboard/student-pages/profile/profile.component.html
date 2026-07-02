@@ -1,0 +1,86 @@
+<div class="dashboard">
+  <!-- Welcome Banner -->
+  <div class="welcome-banner">
+    <div class="welcome-text">
+      <p class="date">📅 {{ today | date:'MMM d, yyyy, h:mm a' }}</p>
+      <h2>Good Day, {{ student.name }}!</h2>
+      <p class="sub">Have a Great Day!</p>
+    </div>
+    <div class="banner-img">
+      <img src="abishek-2.jpg" alt="student" />
+    </div>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <p class="stat-label">ATTENDANCE</p>
+      <h3>92%</h3>
+      <span class="stat-sub green">↑ Above average</span>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">ASSIGNMENTS</p>
+      <h3>8</h3>
+      <span class="stat-sub yellow">↗ 3 pending</span>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">COURSES</p>
+      <h3>5</h3>
+      <span class="stat-sub blue">Active this sem</span>
+    </div>
+  </div>
+
+  <!-- Bottom Row -->
+  <div class="bottom-row">
+
+    <!-- Schedule -->
+    <div class="schedule-card">
+      <div class="card-header">
+        <p>MY SCHEDULE</p>
+        <span class="badge-today">Today</span>
+      </div>
+      <ul class="schedule-list">
+        <li><span class="dot blue"></span> 9:30 AM — Data Warehouse</li>
+        <li><span class="dot green"></span> 11:00 AM — VCE Lab</li>
+        <li><span class="dot yellow"></span> 2:00 PM — Network Security</li>
+        <li><span class="dot pink"></span> 4:00 PM — PPT Prsentation</li>
+      </ul>
+    </div>
+
+    <!-- Profile Card -->
+    <div class="profile-card">
+      <p class="card-label">MY PROFILE</p>
+
+      <div class="profile-avatar">
+        <img src="abishek.jpg" alt="avatar" />
+      </div>
+
+      <h3 class="profile-name">{{ student.name }}</h3>
+      <p class="profile-role">{{ student.department }}</p>
+      <p class="profile-loc">📍 {{ student.college }}</p>
+
+      <div class="profile-badges">
+        <span class="badge-pill blue">3rd Year</span>
+        <span class="badge-pill purple">CSE</span>
+        <span class="badge-pill green">6th Sem</span>
+        <span class="badge-pill yellow">Section A</span>
+      </div>
+
+      <div class="profile-stats">
+        <div>
+          <p class="ps-label">Reg No</p>
+          <p class="ps-val">{{ student.regNo }}</p>
+        </div>
+        <div>
+          <p class="ps-label">Year</p>
+          <p class="ps-val">{{ student.year }}</p>
+        </div>
+        <div>
+          <p class="ps-label">CGPA</p>
+          <p class="ps-val">{{ student.cgpa }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  </div>

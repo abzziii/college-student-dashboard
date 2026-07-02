@@ -1,0 +1,331 @@
+<div class="feepay-wrapper">
+  <div class="feepay-inner">
+
+  <!-- Header Section -->
+  <div class="feepay-header">
+    <div class="header-left">
+      <div class="avatar-ring">
+        <div class="avatar-initials">AB</div>
+      </div>
+      <div class="header-info">
+        <p class="greeting">Good Day, Abishek!</p>
+        <p class="sub-info">B.E CSE · 6th Sem · Section A · CGPA: 8.4</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="date-badge">
+        <span class="material-icons">calendar_today</span>
+        {{ todayDate | date:'dd MMM yyyy' }}
+      </div>
+      <div class="reg-badge">Reg: 811023104001</div>
+    </div>
+  </div>
+
+  <!-- Year Tabs -->
+  <!-- ✅ trackBy added to all *ngFor -->
+  <div class="year-tabs">
+    <button *ngFor="let yr of academicYears; trackBy: trackByIndex"
+      class="year-tab"
+      [class.active]="selectedYear === yr"
+      (click)="selectYear(yr)">
+      {{ yr }}
+    </button>
+  </div>
+
+  <!-- Sem Tabs -->
+  <div class="sem-tabs">
+    <button class="sem-tab" [class.active]="selectedSem === 1" (click)="selectSem(1)">
+      <span class="material-icons">school</span> Semester 1
+    </button>
+    <button class="sem-tab" [class.active]="selectedSem === 2" (click)="selectSem(2)">
+      <span class="material-icons">school</span> Semester 2
+    </button>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="stats-row">
+    <div class="stat-card primary">
+      <span class="stat-label">Total Fees (Year)</span>
+      <span class="stat-value">₹{{ totalYearFee | number }}</span>
+    </div>
+    <div class="stat-card success">
+      <span class="stat-label">Paid This Sem</span>
+      <span class="stat-value">₹{{ paidAmount | number }}</span>
+    </div>
+    <div class="stat-card danger">
+      <span class="stat-label">Remaining</span>
+      <span class="stat-value">₹{{ remainingAmount | number }}</span>
+    </div>
+    <div class="stat-card info">
+      <span class="stat-label">Due Date</span>
+      <span class="stat-value">{{ dueDate }}</span>
+    </div>
+  </div>
+
+  <!-- Cricket Over Bar -->
+  <div class="cricket-section">
+    <div class="cricket-header">
+      <span class="material-icons">sports_cricket</span>
+      <span>Fee Progress — Over Tracker</span>
+      <span class="cricket-pct">{{ paymentPercent | number:'1.0-1' }}% Complete</span>
+    </div>
+    <div class="over-track">
+      <div class="over-ball" *ngFor="let ball of overBalls; trackBy: trackByIndex"
+        [class]="'over-ball ' + ball.cls" [title]="ball.label">
+        <span class="material-icons ball-icon">circle</span>
+      </div>
+    </div>
+    <div class="over-legend">
+      <span class="leg paid">● Paid</span>
+      <span class="leg pending">● Pending</span>
+      <span class="leg today">● Today's Target</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" [style.width.%]="paymentPercent"></div>
+    </div>
+    <div class="required-labels">
+      <div class="req-item">
+        <span class="material-icons">today</span>
+        <div>
+          <p class="req-title">Daily Required</p>
+          <p class="req-val">₹{{ dailyRequired | number:'1.0-0' }}</p>
+        </div>
+      </div>
+      <div class="req-item">
+        <span class="material-icons">date_range</span>
+        <div>
+          <p class="req-title">Monthly Required</p>
+          <p class="req-val">₹{{ monthlyRequired | number:'1.0-0' }}</p>
+        </div>
+      </div>
+      <div class="req-item">
+        <span class="material-icons">event_note</span>
+        <div>
+          <p class="req-title">6-Month (Sem) Required</p>
+          <p class="req-val">₹{{ semRequired | number:'1.0-0' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="arc-section">
+  <div class="arc-header-row">
+    <span class="arc-title-text">Fee Progress</span>
+    <span class="arc-due-badge">Due: {{ dueDate }}</span>
+  </div>
+  <div class="arc-body">
+    <div class="arc-canvas-wrap">
+      <svg id="arcSvg" width="200" height="200" viewBox="0 0 200 200"></svg>
+      <div class="arc-center-text">
+        <span class="arc-pct-big">{{ paymentPercent | number:'1.0-0' }}%</span>
+        <span class="arc-pct-sub">paid</span>
+      </div>
+    </div>
+    <div class="arc-stats">
+      <div class="arc-stat-box">
+        <span class="arc-stat-lbl">Total Fee</span>
+        <span class="arc-stat-num">₹{{ semFee | number }}</span>
+      </div>
+      <div class="arc-stat-box paid">
+        <span class="arc-stat-lbl">Paid</span>
+        <span class="arc-stat-num green">₹{{ paidAmount | number }}</span>
+      </div>
+      <div class="arc-stat-box due">
+        <span class="arc-stat-lbl">Remaining</span>
+        <span class="arc-stat-num orange">₹{{ remainingAmount | number }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Charts Section -->
+  <div class="charts-section">
+    <div class="chart-card">
+      <p class="chart-title">Payment Timeline</p>
+      <div style="position:relative;height:200px;">
+        <canvas id="barChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card donut-card">
+      <p class="chart-title">Fee Breakdown</p>
+      <div style="position:relative;height:180px;">
+        <canvas id="pieChart"></canvas>
+      </div>
+      <div class="pie-legend">
+        <span class="leg-item"><span class="leg-dot" style="background:#4FC3F7"></span>Tuition ₹30,000</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#81C784"></span>Hostel ₹10,000</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#FFB74D"></span>Exam ₹5,000</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#F06292"></span>Other ₹5,000</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4-Year Fee Splitup -->
+  <div class="four-year-section">
+    <p class="section-title">
+      <span class="material-icons">account_balance</span> 4-Year Academic Fee Plan
+    </p>
+    <div class="year-plan-grid">
+      <div class="year-plan-card" *ngFor="let plan of yearPlan; trackBy: trackByYear"
+        [class.active-year]="plan.active">
+        <div class="yp-top">
+          <span class="yp-year">{{ plan.year }}</span>
+          <span class="yp-badge" [class]="'yp-badge ' + plan.statusClass">{{ plan.status }}</span>
+        </div>
+        <div class="yp-sems">
+          <div class="sem-row">
+            <span>Sem 1</span>
+            <span class="sem-amt">₹{{ plan.sem1 | number }}</span>
+            <span class="sem-tag" [class]="'sem-tag ' + plan.sem1Status">{{ plan.sem1Label }}</span>
+          </div>
+          <div class="sem-row">
+            <span>Sem 2</span>
+            <span class="sem-amt">₹{{ plan.sem2 | number }}</span>
+            <span class="sem-tag" [class]="'sem-tag ' + plan.sem2Status">{{ plan.sem2Label }}</span>
+          </div>
+        </div>
+        <div class="yp-total">Total: ₹{{ plan.total | number }}</div>
+        <div class="yp-progress">
+          <div class="yp-bar" [style.width.%]="plan.pct"></div>
+        </div>
+        <span class="yp-pct-text">{{ plan.pct }}% paid</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment History -->
+  <div class="history-section">
+    <div class="history-header">
+      <p class="section-title">
+        <span class="material-icons">receipt_long</span> Payment History
+      </p>
+      <button class="export-btn" (click)="exportHistory()">
+        <span class="material-icons">download</span> Export
+      </button>
+    </div>
+    <div class="history-table-wrap">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Date</th><th>Amount</th><th>Method</th>
+            <th>Txn ID</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- ✅ trackBy on transaction rows -->
+          <tr *ngFor="let tx of transactions; trackBy: trackByTxnId">
+            <td>{{ tx.date }}</td>
+            <td class="tx-amt">₹{{ tx.amount | number }}</td>
+            <td>{{ tx.method }}</td>
+            <td class="txn-id">{{ tx.txnId }}</td>
+            <td><span class="status-badge" [class]="'status-badge ' + tx.statusClass">{{ tx.status }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pay Now Section -->
+  <div class="paynow-section">
+    <p class="section-title"><span class="material-icons">payment</span> Pay Fees Now</p>
+
+    <div class="amount-row">
+      <label class="pay-label">Enter Amount</label>
+      <div class="amount-input-wrap">
+        <span class="rupee">₹</span>
+        <input type="number" class="amount-input" [(ngModel)]="payAmount"
+          placeholder="e.g. 12000" (input)="onAmountChange()" />
+      </div>
+      <div class="quick-amounts">
+        <button class="quick-btn" *ngFor="let qa of quickAmounts; trackBy: trackByIndex" (click)="setAmount(qa)">
+          ₹{{ qa | number }}
+        </button>
+      </div>
+    </div>
+
+    <p class="pay-method-label">Select Payment Method</p>
+    <div class="method-grid">
+      <div class="method-card" [class.selected]="selectedMethod === 'gpay'" (click)="selectMethod('gpay')">
+        <div class="method-icon-wrap gpay-bg">
+          <span style="font-size:20px;font-weight:900;background:linear-gradient(135deg,#4285f4,#34a853,#fbbc05,#ea4335);-webkit-background-clip:text;-webkit-text-fill-color:transparent">G</span>
+        </div>
+        <div class="method-info">
+          <span class="method-name">Google Pay</span>
+          <span class="method-desc">UPI · Instant</span>
+          <span class="method-upi">9042804376&#64;okaxis</span>
+        </div>
+        <div class="method-check" *ngIf="selectedMethod === 'gpay'">
+          <span class="material-icons">check_circle</span>
+        </div>
+      </div>
+
+      <div class="method-card" [class.selected]="selectedMethod === 'phonepe'" (click)="selectMethod('phonepe')">
+        <div class="method-icon-wrap phonepe-bg">
+          <span class="material-icons" style="font-size:28px;color:#6739B7">phone_android</span>
+        </div>
+        <div class="method-info">
+          <span class="method-name">PhonePe</span>
+          <span class="method-desc">UPI · Instant</span>
+          <span class="method-upi">9042804376&#64;ybl</span>
+        </div>
+        <div class="method-check" *ngIf="selectedMethod === 'phonepe'">
+          <span class="material-icons">check_circle</span>
+        </div>
+      </div>
+
+      <div class="method-card" [class.selected]="selectedMethod === 'visa'" (click)="selectMethod('visa')">
+        <div class="method-icon-wrap visa-bg">
+          <span style="font-size:20px;font-weight:900;color:#1A1F71;letter-spacing:-1px">VISA</span>
+        </div>
+        <div class="method-info">
+          <span class="method-name">Visa / Debit Card</span>
+          <span class="method-desc">Card · 3D Secure</span>
+          <span class="method-upi">**** **** **** 6902</span>
+        </div>
+        <div class="method-check" *ngIf="selectedMethod === 'visa'">
+          <span class="material-icons">check_circle</span>
+        </div>
+      </div>
+
+      <div class="method-card" [class.selected]="selectedMethod === 'paypal'" (click)="selectMethod('paypal')">
+        <div class="method-icon-wrap paypal-bg">
+          <span style="font-size:16px;font-weight:900;color:#003087">Pay<span style="color:#009cde">Pal</span></span>
+        </div>
+        <div class="method-info">
+          <span class="method-name">PayPal</span>
+          <span class="method-desc">International · Secure</span>
+          <span class="method-upi">abishek&#64;paypal.com</span>
+        </div>
+        <div class="method-check" *ngIf="selectedMethod === 'paypal'">
+          <span class="material-icons">check_circle</span>
+        </div>
+      </div>
+
+      <div class="method-card" [class.selected]="selectedMethod === 'netbank'" (click)="selectMethod('netbank')">
+        <div class="method-icon-wrap bank-bg">
+          <span class="material-icons" style="font-size:28px;color:#0d47a1">account_balance</span>
+        </div>
+        <div class="method-info">
+          <span class="method-name">Net Banking</span>
+          <span class="method-desc">Direct Bank Transfer</span>
+          <span class="method-upi">All Major Banks</span>
+        </div>
+        <div class="method-check" *ngIf="selectedMethod === 'netbank'">
+          <span class="material-icons">check_circle</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="pay-now-btn" [disabled]="!payAmount || !selectedMethod"
+      (click)="navigateToPayment()">
+      <span class="material-icons">lock</span>
+      Pay ₹{{ payAmount || 0 | number }} Securely via {{ getMethodLabel() }}
+      <span class="material-icons arrow-icon">arrow_forward</span>
+    </button>
+
+    <p class="secure-note">
+      <span class="material-icons">verified_user</span>
+      256-bit SSL encrypted · RBI compliant · Instant receipt
+    </p>
+  </div>
+  </div>
+</div>

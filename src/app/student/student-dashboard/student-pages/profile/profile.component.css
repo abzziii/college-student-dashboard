@@ -1,0 +1,211 @@
+
+.dashboard {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: #ffffff;
+}
+
+.welcome-banner {
+  background: linear-gradient(155deg, #3b4fd8, #5b6ef5);
+  border-radius: 16px;
+  padding: 28px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.welcome-text .date {
+  font-size: 13px;
+  color: #c7ccff;
+  margin-bottom: 8px;
+}
+.welcome-text h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.welcome-text .sub {
+  font-size: 14px;
+  color: #c7ccff;
+}
+.banner-img img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255,255,255,0.3);
+}
+
+/* ── Stats Row ── */
+.stats-row {
+  display: flex;
+  gap: 16px;
+}
+.stat-card {
+  flex: 1;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 20px;
+  backdrop-filter: blur(8px);
+}
+.stat-label {
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  color: #888aaa;
+  margin-bottom: 8px;
+}
+.stat-card h3 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.stat-sub {
+  font-size: 12px;
+}
+.green  { color: #4ade80; }
+.yellow { color: #facc15; }
+.blue   { color: #60a5fa; }
+
+/* ── Bottom Row ── */
+.bottom-row {
+  display: flex;
+  gap: 16px;
+}
+
+/* ── Schedule Card ── */
+.schedule-card {
+  flex: 1.2;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 20px;
+  backdrop-filter: blur(8px);
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #888aaa;
+}
+.badge-today {
+  background: #4f46e5;
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+.schedule-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.schedule-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #d1d5db;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.dot.blue   { background: #60a5fa; }
+.dot.green  { background: #4ade80; }
+.dot.yellow { background: #facc15; }
+.dot.pink   { background: #f472b6; }
+
+/* ── Profile Card ── */
+.profile-card {
+  flex: 0.8;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  padding: 24px 20px;
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.card-label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #888aaa;
+  margin-bottom: 16px;
+  align-self: flex-start;
+}
+.profile-avatar img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #4f46e5;
+  margin-bottom: 12px;
+}
+.profile-name {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.profile-role {
+  font-size: 13px;
+  color: #a5b4fc;
+  margin-bottom: 4px;
+}
+.profile-loc {
+  font-size: 12px;
+  color: #888aaa;
+  margin-bottom: 12px;
+}
+
+/* ── Badges ── */
+.profile-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.badge-pill {
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.badge-pill.blue   { background: rgba(96,165,250,0.15);  color: #60a5fa; border: 1px solid #60a5fa44; }
+.badge-pill.purple { background: rgba(167,139,250,0.15); color: #a78bfa; border: 1px solid #a78bfa44; }
+.badge-pill.green  { background: rgba(74,222,128,0.15);  color: #4ade80; border: 1px solid #4ade8044; }
+.badge-pill.yellow { background: rgba(250,204,21,0.15);  color: #facc15; border: 1px solid #facc1544; }
+
+/* ── Profile Stats ── */
+.profile-stats {
+  display: flex;
+  gap: 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 16px;
+  width: 100%;
+  justify-content: space-around;
+}
+.ps-label {
+  font-size: 11px;
+  color: #888aaa;
+  margin-bottom: 4px;
+  text-align: center;
+}
+.ps-val {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+}

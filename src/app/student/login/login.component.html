@@ -1,0 +1,62 @@
+<div class="page-bg">
+  <div class="card">
+
+    <div class="card-logo">
+      <h3>NuralHub</h3>
+    </div>
+
+    <h2 class="card-title">Welcome Back</h2>
+    <p class="card-sub">Student Login — Enter your credentials</p>
+
+    <div class="success-banner" *ngIf="successMsg">
+      <span class="tick">✓</span> {{ successMsg }}
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm" novalidate>
+
+      <!-- Email -->
+      <div class="field" [class.has-error]="submitted && (!data.email || !emailValid)">
+        <label>Email</label>
+        <input type="email" [(ngModel)]="data.email" name="email"
+          placeholder="you@example.com"/>
+        <span class="err-msg" *ngIf="submitted && !data.email">Email is required</span>
+        <span class="err-msg" *ngIf="submitted && data.email && !emailValid">Enter valid email</span>
+      </div>
+
+         <div class="field" [class.has-error]="submitted && (!data.regNo || !regNoValid)">
+          <label>Special Number</label>
+          <input type="text" [(ngModel)]="data.regNo" name="regNo"
+            placeholder="e.g. 22CSE001" autocomplete="off"/>
+          <span class="err-msg" *ngIf="submitted && !data.regNo">Special number is required</span>
+        </div>
+
+
+      <!-- Password -->
+      <div class="field" [class.has-error]="submitted && !data.password">
+        <label>Password</label>
+        <div class="input-wrap">
+          <input [type]="showPassword ? 'text' : 'password'"
+            [(ngModel)]="data.password" name="password"
+            placeholder="Enter password"/>
+          <button type="button" class="eye-btn" (click)="showPassword = !showPassword">
+            👁
+          </button>
+        </div>
+        <span class="err-msg" *ngIf="submitted && !data.password">Password is required</span>
+      </div>
+
+      <button type="submit" class="btn-register" >
+        Login
+      </button>
+
+    </form>
+
+    <p class="login-text">
+      Don't have an account?
+      <a (click)="goToRegister()">Create Account</a>
+    </p>
+
+    <span class="back-link" (click)="goBack()">← Back to Home</span>
+
+  </div>
+</div>
