@@ -639,15 +639,190 @@
   line-height: 1.5;
 }
 
-@media (max-width: 900px) {
-  .main-grid      { grid-template-columns: 1fr; }
-  .summary-row    { grid-template-columns: repeat(2, 1fr); }
-  .right-col      { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+/* =========================================
+   MOBILE FIX
+========================================= */
+
+@media (max-width:768px){
+
+  .aw{
+    padding:14px;
+    border-radius:12px;
+  }
+
+  .aw-inner{
+    height:auto;
+    max-height:none;
+    overflow:visible;
+    padding-right:0;
+  }
+
+  /* ---------- TOP ---------- */
+
+  .top-bar{
+    gap:16px;
+  }
+
+  .sem-pills-wrap{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    white-space:nowrap;
+    scrollbar-width:none;
+  }
+
+  .sem-pills-wrap::-webkit-scrollbar{
+    display:none;
+  }
+
+  .spill{
+    flex:none;
+  }
+
+  /* ---------- SUMMARY ---------- */
+
+  .summary-row{
+    grid-template-columns:1fr;
+  }
+
+  /* ---------- FILTER ---------- */
+
+  .filter-row,
+  .ctrl-row{
+    flex-direction:column;
+  }
+
+  .vbtn,
+  .dd-wrap{
+    width:100%;
+  }
+
+  /* ---------- GRID ---------- */
+
+  .main-grid{
+    display:block;
+  }
+
+  .left-col,
+  .right-col{
+    width:100%;
+  }
+
+  .right-col{
+    margin-top:16px;
+  }
+
+  /* ---------- TABLE ---------- */
+
+  .tbox{
+    overflow-x:auto;
+    overflow-y:hidden;
+    max-height:none;
+  }
+
+  .tbox-inner{
+    max-height:none;
+    overflow:visible;
+    padding-right:0;
+  }
+
+  .tbox table{
+    min-width:720px;
+  }
+
+  /* ---------- TODAY ---------- */
+
+  .today-slot{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .slot-time{
+    min-width:auto;
+  }
+
+  /* ---------- SUBJECT LOAD ---------- */
+
+  .sub-row{
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .sub-name{
+    width:100%;
+  }
+
+  .ppct{
+    width:auto;
+    text-align:left;
+  }
+
+  /* ---------- WEEK GRID ---------- */
+
+  .week-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  /* ---------- INSIGHT ---------- */
+
+  .insight-row{
+    padding:12px;
+  }
+
 }
 
-@media (max-width: 600px) {
-  .summary-row    { grid-template-columns: 1fr 1fr; }
-  .ctrl-row       { flex-direction: column; }
-  .right-col      { display: flex; }
-  .sem-pills-wrap { border-radius: 16px; }
+
+/* =========================================
+   EXTRA SMALL
+========================================= */
+
+@media (max-width:480px){
+
+  .aw{
+    padding:12px;
+  }
+
+  .top-left h2{
+    font-size:18px;
+  }
+
+  .top-left p{
+    font-size:11px;
+  }
+
+  .sc{
+    padding:14px;
+  }
+
+  .sc-val{
+    font-size:22px;
+  }
+
+  .sc-icon{
+    width:32px;
+    height:32px;
+  }
+
+  .week-grid{
+    grid-template-columns:1fr;
+  }
+
+  .tbox table{
+    min-width:680px;
+  }
+
+}
+@media (max-width:768px){
+
+  .sem-pills-wrap{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    width:100%;
+  }
+
+  .spill{
+    width:100%;
+    min-width:0;
+  }
+
 }

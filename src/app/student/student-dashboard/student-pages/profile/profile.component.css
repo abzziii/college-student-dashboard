@@ -209,3 +209,172 @@
   color: #fff;
   text-align: center;
 }
+/* ===========================
+   Mobile Responsive
+=========================== */
+
+@media (max-width: 768px) {
+
+  .dashboard {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  /* Welcome Banner */
+  .welcome-banner {
+    flex-direction: column-reverse;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .welcome-text h2 {
+    font-size: 22px;
+  }
+
+  .welcome-text .sub,
+  .welcome-text .date {
+    font-size: 13px;
+  }
+
+  .banner-img img {
+    width: 90px;
+    height: 90px;
+  }
+
+  /* Stats */
+  .stats-row {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .stat-card {
+    width: 100%;
+    padding: 18px;
+  }
+
+  .stat-card h3 {
+    font-size: 24px;
+  }
+
+  /* Bottom Cards */
+  .bottom-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .schedule-card,
+  .profile-card {
+    width: 100%;
+  }
+
+  /* Schedule */
+  .card-header {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .schedule-list li {
+    font-size: 13px;
+    align-items: flex-start;
+  }
+
+  /* Profile */
+  .profile-card {
+    padding: 20px;
+  }
+
+  .profile-avatar img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .profile-name {
+    font-size: 17px;
+  }
+
+  .profile-role,
+  .profile-loc {
+    font-size: 12px;
+  }
+
+  .profile-badges {
+    justify-content: center;
+  }
+
+  .badge-pill {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+
+  .profile-stats {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .profile-stats > div {
+    flex: 1 1 45%;
+  }
+
+}
+
+
+/* Small Phones */
+
+@media (max-width: 480px) {
+
+  .dashboard {
+    padding: 12px;
+  }
+
+  .welcome-banner {
+    padding: 18px;
+  }
+
+  .welcome-text h2 {
+    font-size: 19px;
+  }
+
+  .welcome-text .sub,
+  .welcome-text .date {
+    font-size: 12px;
+  }
+
+  .banner-img img {
+    width: 75px;
+    height: 75px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .stat-card h3 {
+    font-size: 22px;
+  }
+
+  .schedule-card,
+  .profile-card {
+    padding: 16px;
+  }
+
+  .schedule-list li {
+    font-size: 12px;
+  }
+
+  .profile-avatar img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .profile-name {
+    font-size: 16px;
+  }
+
+  .profile-stats {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+}

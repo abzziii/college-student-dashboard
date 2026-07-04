@@ -941,14 +941,341 @@
   font-size: 13px;
 }
 
-@media (max-width: 1100px) {
-  .att-main { grid-template-columns: 1fr; }
+/* =====================================================
+   MOBILE ONLY FIX
+   Paste at the END of attendance.component.css
+===================================================== */
+
+@media (max-width:768px){
+
+  .att-wrap{
+    padding:12px;
+    border-radius:12px;
+    overflow:visible;
+  }
+
+  .att-inner-wrap{
+    height:auto;
+    overflow:visible;
+    padding-right:0;
+  }
+
+  /* ---------- Top ---------- */
+
+  .att-topbar{
+    flex-direction:column;
+    align-items:stretch;
+    gap:14px;
+  }
+
+  .year-dd-wrap,
+  .view-toggle{
+    width:100%;
+  }
+
+  .view-toggle{
+    display:flex;
+  }
+
+  .vtog{
+    flex:1;
+  }
+
+  /* ---------- Summary ---------- */
+
+  .summary-cards{
+    flex-direction:column;
+    gap:14px;
+  }
+
+  .scard{
+    width:100%;
+    min-width:0;
+    padding:16px;
+    gap:16px;
+  }
+
+  .ring-svg{
+    width:68px;
+    height:68px;
+  }
+
+  .scard-num{
+    font-size:22px;
+  }
+
+  /* ---------- Week cards ---------- */
+
+  .day-cards-wrap{
+    width:100%;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding-bottom:8px;
+  }
+
+  .day-cards{
+    display:flex;
+    flex-wrap:nowrap;
+    width:max-content;
+    gap:10px;
+  }
+
+  .dcard{
+    flex:0 0 90px;
+    min-width:90px;
+  }
+
+  /* ---------- Main Layout ---------- */
+
+  .att-main{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+
+  .att-left,
+  .att-right{
+    width:100%;
+  }
+
+  /* ---------- Panel ---------- */
+
+  .panel{
+    padding:14px;
+  }
+
+  .panel-header{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:12px;
+  }
+
+  .sub-toggle,
+  .pab-toggle{
+    width:100%;
+  }
+
+  .stog,
+  .pabt{
+    flex:1;
+  }
+
+  /* ---------- SUBJECT GRID ---------- */
+
+  .subj-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+
+  .subj-card{
+
+    width:100%;
+    padding:16px;
+
+    display:flex;
+    flex-direction:column;
+
+    overflow:hidden;
+
+    min-height:auto;
+  }
+
+  .subj-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+  }
+
+  .subj-code{
+    font-size:11px;
+  }
+
+  .subj-type-badge{
+    flex-shrink:0;
+  }
+
+  .subj-name{
+    font-size:17px;
+    margin:12px 0;
+    line-height:1.4;
+    word-break:break-word;
+  }
+
+  .subj-ring-wrap{
+
+    width:64px;
+    height:64px;
+
+    margin:10px auto;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    position:relative;
+  }
+
+  .subj-ring{
+    width:64px;
+    height:64px;
+  }
+
+  .sr-pct{
+    font-size:16px;
+    font-weight:700;
+  }
+
+  .subj-stats{
+
+    display:flex;
+    justify-content:space-between;
+
+    margin-top:14px;
+
+    font-size:12px;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+  }
+
+  /* ---------- Month Chart ---------- */
+
+  .month-chart{
+
+    width:100%;
+    min-width:unset;
+
+    height:130px;
+
+    gap:6px;
+
+    overflow:hidden;
+  }
+
+  .mcol{
+    flex:1;
+    min-width:0;
+  }
+
+  .mbar-wrap{
+    max-height:none;
+  }
+
+  .mbar-lbl{
+    font-size:10px;
+  }
+
+  /* ---------- Detail ---------- */
+
+  .detail-filters{
+    flex-direction:column;
+  }
+
+  .dsel,
+  .clear-btn{
+    width:100%;
+  }
+
+  /* ---------- Records ---------- */
+
+  .date-list{
+    overflow:visible;
+    max-height:none;
+  }
+
+  .date-list-header{
+    display:none;
+  }
+
+  .date-row{
+
+    display:flex;
+    flex-direction:column;
+
+    gap:6px;
+
+    padding:14px;
+
+    min-width:100%;
+
+    border-radius:12px;
+
+    margin-bottom:10px;
+  }
+
+  .dr-date{
+    font-size:11px;
+    color:#9ca3af;
+  }
+
+  .dr-subj{
+    font-size:15px;
+    font-weight:600;
+  }
+
+  .dr-type,
+  .dr-status{
+    font-size:12px;
+  }
+
 }
 
-@media (max-width: 800px) {
-  .summary-cards { flex-direction: column; }
-  .day-cards     { flex-wrap: wrap; }
-  .dcard         { min-width: 80px; }
-  .att-topbar    { flex-direction: column; align-items: flex-start; }
-  .year-pills    { margin-left: 0; }
+
+/* ===============================
+      SMALL MOBILE
+================================= */
+
+@media (max-width:480px){
+
+  .att-wrap{
+    padding:10px;
+  }
+
+  .att-title{
+    font-size:18px;
+  }
+
+  .att-sub{
+    font-size:11px;
+  }
+
+  .ring-svg{
+    width:60px;
+    height:60px;
+  }
+
+  .scard-num{
+    font-size:20px;
+  }
+
+  .dcard{
+    flex:0 0 82px;
+    min-width:82px;
+  }
+
+  .subj-card{
+    padding:14px;
+  }
+
+  .subj-name{
+    font-size:15px;
+  }
+
+  .subj-ring-wrap{
+    width:58px;
+    height:58px;
+  }
+
+  .subj-ring{
+    width:58px;
+    height:58px;
+  }
+
+  .sr-pct{
+    font-size:14px;
+  }
+
 }

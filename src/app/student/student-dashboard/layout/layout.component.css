@@ -8,3 +8,37 @@
   background: transparent;
   color: #ffffff;
 }
+/* ==========================
+   Tablet (991px)
+========================== */
+@media (max-width: 991px) {
+  .content {
+    padding: 16px;
+  }
+}
+
+/* ==========================
+   Mobile (768px)
+========================== */
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .content {
+    width: 100%;
+    min-height: auto;
+    padding: 16px;
+    overflow-x: hidden;
+  }
+}
+
+/* ==========================
+   Small Mobile (480px)
+========================== */
+@media (max-width: 480px) {
+  .content {
+    padding: 12px;
+  }
+}

@@ -74,3 +74,45 @@ body::after {
   scrollbar-width: thin;
   scrollbar-color: rgba(173, 151, 236, 0.4) rgba(255, 255, 255, 0.03);
 }
+/* ==========================
+   Global Mobile Responsive
+========================== */
+
+@media (max-width: 768px) {
+
+  html,
+  body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-attachment: scroll;
+    background-position: center;
+    background-size: cover;
+  }
+
+  body::after {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  body {
+    font-size: 14px;
+  }
+
+  body::after {
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+
+}
